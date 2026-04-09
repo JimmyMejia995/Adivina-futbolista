@@ -1,0 +1,49 @@
+<div style="text-align:center; font-family:sans-serif; padding: 20px;">
+  <h2>⚽ Adivina el futbolista histórico</h2>
+  <p id="pista">Pista: Cargando...</p>
+  <input type="text" id="respuesta" placeholder="Tu respuesta">
+  <br><br>
+  <button onclick="comprobar()">Adivinar</button>
+  <button onclick="siguiente()">Siguiente</button>
+  <p id="resultado"></p>
+
+  <script>
+    // Lista de jugadores históricos y sus clubes
+    const jugadores = [
+      { pista: "Delantero brasileño, jugó en Santos y New York Cosmos", respuesta: "pele" },
+      { pista: "Delantero argentino, jugó en Boca Juniors y Barcelona", respuesta: "diego maradona" },
+      { pista: "Delantero portugués, jugó en Sporting, Manchester United, Real Madrid, Juventus", respuesta: "cristiano ronaldo" },
+      { pista: "Mediocampista francés, jugó en Marsella y Juventus", respuesta: "zinedine zidane" },
+      { pista: "Delantero brasileño, jugó en Barcelona y AC Milan", respuesta: "ronaldo nazario" },
+      { pista: "Mediocampista argentino, jugó en Boca Juniors y Napoli", respuesta: "juan roman riquelme" },
+      { pista: "Defensa italiano, jugó en Juventus y Milan", respuesta: "paolo maldini" },
+      { pista: "Delantero holandés, jugó en Ajax, Barcelona y AC Milan", respuesta: "johan cruyff" },
+      { pista: "Delantero húngaro, jugó en Honved y Real Madrid", respuesta: "ferenc puskás" },
+      { pista: "Delantero inglés, jugó en Manchester United y Real Madrid", respuesta: "wayne rooney" }
+    ];
+
+    let actual;
+
+    function nuevoJugador() {
+      actual = jugadores[Math.floor(Math.random() * jugadores.length)];
+      document.getElementById("pista").innerText = "Pista: " + actual.pista;
+      document.getElementById("resultado").innerText = "";
+      document.getElementById("respuesta").value = "";
+    }
+
+    function comprobar() {
+      let user = document.getElementById("respuesta").value.toLowerCase().trim();
+      if(user === actual.respuesta){
+        document.getElementById("resultado").innerText = "✅ ¡Correcto!";
+      } else {
+        document.getElementById("resultado").innerText = "❌ Intenta otra vez";
+      }
+    }
+
+    function siguiente() {
+      nuevoJugador();
+    }
+
+    nuevoJugador();
+  </script>
+</div>
